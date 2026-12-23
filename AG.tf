@@ -23,7 +23,10 @@ resource "azurerm_application_gateway" "azure_ag" {
     tier     = "Basic"
     capacity = 1
   }
-  
+  frontend_port {
+    name = "feport"
+    port = 443
+  }
   gateway_ip_configuration {
     name      = "ag-gateway-ip-configuration"
     subnet_id = azurerm_subnet.ag-subnet.id
@@ -32,4 +35,30 @@ resource "azurerm_application_gateway" "azure_ag" {
     name                 = "feip"
     public_ip_address_id = azurerm_public_ip.ag_pip.id
   }
+  backend_address_pool {
+    name = "beap"
+  }
+  backend_https_settings {
+    name                  = "HTTPS_Setting"
+    cookie_based_affinity = "Disabled"
+    path                  = "/path1/"
+    port                  = 80
+    protocol              = "Http"
+    request_timeout       = 60
+  }
+    http_listener {
+    name                           = "https_listener"
+    frontend_ip_configuration_name = "feip"
+    frontend_port_name             = "feport"
+    protocol                       = "Https"
+  }
+    request_routing_rule {
+    name                       = "rqrt"
+    priority                   = 9
+    rule_type                  = "Basic"
+    https_listener_name         = "https_listener"
+    backend_address_pool_name  = "beap"
+    backend_http_settings_name = "HTTPS_Setting"
+  }
+  
 }
