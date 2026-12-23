@@ -56,7 +56,7 @@ resource "azurerm_application_gateway" "azure_ag" {
     name                       = "rqrt"
     priority                   = 9
     rule_type                  = "Basic"
-    https_listener_name         = "http_listener"
+    http_listener_name         = "http_listener"
     backend_address_pool_name  = "beap"
     backend_http_settings_name = "HTTP_Setting"
   }
