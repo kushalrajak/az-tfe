@@ -32,3 +32,4 @@ resource "azurerm_application_gateway" "azure_ag" {
     name                 = "feip"
     public_ip_address_id = azurerm_public_ip.ag_pip.id
   }
+}
