@@ -20,7 +20,7 @@ resource "azurerm_application_gateway" "azure_ag" {
 
   sku {
     name     = "Standard_Small"
-    tier     = "Standard"
+    tier     = "Basic"
     capacity = 1
   }
   frontend_port {
