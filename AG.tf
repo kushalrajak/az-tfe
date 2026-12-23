@@ -10,7 +10,7 @@ resource "azurerm_subnet" "ag-subnet" {
   name                 = "ag-subnet"
   resource_group_name  = var.rg-name
   virtual_network_name = azurerm_virtual_network.dcvm-vnet.name
-  address_prefixes     = ["10.0.1.0/24"]
+  address_prefixes     = ["10.0.2.0/24"]
 }
 
 resource "azurerm_application_gateway" "azure_ag" {
