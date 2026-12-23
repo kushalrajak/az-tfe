@@ -1,4 +1,4 @@
-resource "azurerm_public_ip" "ag_pip" {
+/*resource "azurerm_public_ip" "ag_pip" {
   name                = "ag_pip"
   resource_group_name = var.rg-name
   location            = var.rg-loc
@@ -62,3 +62,4 @@ resource "azurerm_application_gateway" "azure_ag" {
   }
   
 }
+*/
