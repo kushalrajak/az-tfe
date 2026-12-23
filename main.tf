@@ -20,5 +20,5 @@ provider "azurerm" {
 
 variable "rg-name" {
   type    = string
-  default = "kml_rg_main-2a963371a8e743d3"
+  default = "kml_rg_main-11aed5aad97240b3"
 }
