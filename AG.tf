@@ -38,8 +38,8 @@ resource "azurerm_application_gateway" "azure_ag" {
   backend_address_pool {
     name = "beap"
   }
-  backend_https_settings {
-    name                  = "HTTPS_Setting"
+  backend_http_settings {
+    name                  = "HTTP_Setting"
     cookie_based_affinity = "Disabled"
     path                  = "/path1/"
     port                  = 80
@@ -47,7 +47,7 @@ resource "azurerm_application_gateway" "azure_ag" {
     request_timeout       = 60
   }
     http_listener {
-    name                           = "https_listener"
+    name                           = "http_listener"
     frontend_ip_configuration_name = "feip"
     frontend_port_name             = "feport"
     protocol                       = "Https"
@@ -56,9 +56,9 @@ resource "azurerm_application_gateway" "azure_ag" {
     name                       = "rqrt"
     priority                   = 9
     rule_type                  = "Basic"
-    https_listener_name         = "https_listener"
+    https_listener_name         = "http_listener"
     backend_address_pool_name  = "beap"
-    backend_http_settings_name = "HTTPS_Setting"
+    backend_http_settings_name = "HTTP_Setting"
   }
   
 }
