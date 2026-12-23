@@ -19,8 +19,8 @@ resource "azurerm_application_gateway" "azure_ag" {
   location            = var.rg-loc
 
   sku {
-    name     = "Basic"
-    tier     = "Basic"
+    name     = "Standard_Small"
+    tier     = "Standard"
     capacity = 1
   }
   frontend_port {
